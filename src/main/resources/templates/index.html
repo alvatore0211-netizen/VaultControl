@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Vault Control - Spring Boot</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background-color: #f0f0f0; }
+        h1 { color: #333; }
+        table { width: 100%; border-collapse: collapse; background: white; }
+        th, td { padding: 10px; border: 1px solid #ddd; text-align: left; }
+        th { background-color: #4CAF50; color: white; }
+        .form-container { background: white; padding: 20px; margin-bottom: 20px; border-radius: 8px; }
+        input[type=text], input[type=number] { padding: 8px; margin: 5px; width: 200px; }
+        input[type=submit] { padding: 8px 20px; background-color: #4CAF50; color: white; border: none; cursor: pointer; border-radius: 4px; }
+        .btn-delete { padding: 6px 12px; background-color: #f44336; color: white; border: none; cursor: pointer; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <h1>Vault Control - Gestion de Productos</h1>
+
+    <!-- Formulario para agregar producto -->
+    <div class="form-container">
+        <h2>Agregar Producto</h2>
+        <form action="/agregar" method="post">
+            Nombre: <input type="text" name="nombre" required><br><br>
+            Cantidad: <input type="number" name="cantidad" required><br><br>
+            Precio: <input type="number" step="0.01" name="precio" required><br><br>
+            <input type="submit" value="Agregar">
+        </form>
+    </div>
+
+    <!-- Tabla de productos -->
+    <h2>Lista de Productos</h2>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Cantidad</th>
+            <th>Precio</th>
+            <th>Acciones</th>
+        </tr>
+        <tr th:each="p : ${productos}">
+            <td th:text="${p.id}"></td>
+            <td th:text="${p.nombre}"></td>
+            <td th:text="${p.cantidad}"></td>
+            <td th:text="${p.precio}"></td>
+            <td>
+                <form action="/eliminar" method="post">
+                    <input type="hidden" name="id" th:value="${p.id}">
+                    <button type="submit" class="btn-delete">Eliminar</button>
+                </form>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

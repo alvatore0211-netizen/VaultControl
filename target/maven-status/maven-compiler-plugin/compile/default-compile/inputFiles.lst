@@ -1,6 +1,9 @@
 C:\Users\Alvaro\Desktop\VaultControl\src\main\java\com\vaultcontrol\CorsConfig.java
 C:\Users\Alvaro\Desktop\VaultControl\src\main\java\com\vaultcontrol\modelo\Usuario.java
+C:\Users\Alvaro\Desktop\VaultControl\src\main\java\com\vaultcontrol\repositorio\MovimientoRepositorio.java
+C:\Users\Alvaro\Desktop\VaultControl\src\main\java\com\vaultcontrol\modelo\Movimiento.java
 C:\Users\Alvaro\Desktop\VaultControl\src\main\java\com\vaultcontrol\modelo\Producto.java
+C:\Users\Alvaro\Desktop\VaultControl\src\main\java\com\vaultcontrol\controlador\MovimientoControlador.java
 C:\Users\Alvaro\Desktop\VaultControl\src\main\java\com\vaultcontrol\controlador\ProductoControlador.java
 C:\Users\Alvaro\Desktop\VaultControl\src\main\java\com\vaultcontrol\repositorio\ProductoRepositorio.java
 C:\Users\Alvaro\Desktop\VaultControl\src\main\java\com\vaultcontrol\controlador\AuthControlador.java

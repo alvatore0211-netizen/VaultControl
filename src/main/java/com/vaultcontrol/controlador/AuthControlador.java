@@ -6,9 +6,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
-// Controlador para los endpoints de login y registro
 @RestController
 @RequestMapping("/api/auth")
 @CrossOrigin(origins = "*")
@@ -17,22 +17,19 @@ public class AuthControlador {
     @Autowired
     private UsuarioRepositorio usuarioRepositorio;
 
-    //verifica en la base de datos
+    // verifica en la base de datos
     @PostMapping("/login")
     public Map<String, String> login(@RequestBody Usuario usuario) {
         Map<String, String> respuesta = new HashMap<>();
 
-        // Busca el usuario con esas la informacion
         Usuario encontrado = usuarioRepositorio.findByUsernameAndPassword(
             usuario.getUsername(), usuario.getPassword()
         );
 
         if (encontrado != null) {
-            // Si existe, autenticacion correcta
             respuesta.put("mensaje", "Autenticacion satisfactoria");
             respuesta.put("status", "ok");
         } else {
-            // Si no existe, error en la autenticacion
             respuesta.put("mensaje", "Error en la autenticacion");
             respuesta.put("status", "error");
         }
@@ -45,19 +42,44 @@ public class AuthControlador {
     public Map<String, String> registro(@RequestBody Usuario usuario) {
         Map<String, String> respuesta = new HashMap<>();
 
-        // Verifica si el usuario ya esta en uso
         Usuario existente = usuarioRepositorio.findByUsername(usuario.getUsername());
 
         if (existente != null) {
             respuesta.put("mensaje", "El usuario ya existe");
             respuesta.put("status", "error");
         } else {
-            // Guarda el usuario
             usuarioRepositorio.save(usuario);
             respuesta.put("mensaje", "Usuario registrado correctamente");
             respuesta.put("status", "ok");
         }
 
+        return respuesta;
+    }
+
+    // trae todos los usuarios
+    @GetMapping("/usuarios")
+    public List<Usuario> listar() {
+        return usuarioRepositorio.findAll();
+    }
+
+    // actualiza un usuario
+    @PutMapping("/usuarios/{id}")
+    public Map<String, String> actualizar(@PathVariable int id, @RequestBody Usuario usuario) {
+        Map<String, String> respuesta = new HashMap<>();
+        usuario.setId(id);
+        usuarioRepositorio.save(usuario);
+        respuesta.put("status", "ok");
+        respuesta.put("mensaje", "Usuario actualizado");
+        return respuesta;
+    }
+
+    // elimina un usuario
+    @DeleteMapping("/usuarios/{id}")
+    public Map<String, String> eliminar(@PathVariable int id) {
+        Map<String, String> respuesta = new HashMap<>();
+        usuarioRepositorio.deleteById(id);
+        respuesta.put("status", "ok");
+        respuesta.put("mensaje", "Usuario eliminado");
         return respuesta;
     }
 }
